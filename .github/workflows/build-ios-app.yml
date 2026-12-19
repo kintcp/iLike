@@ -54,27 +54,15 @@ jobs:
           p12-zip-base64: ${{ secrets.P12_ZIP_BASE64 }}
           p12-password: ${{ secrets.P12_PASSWORD }}
 
-      - name: 🏗️ Build
-        if: github.ref != 'refs/heads/prod'
-        uses: saltpi/xcodebuild@main
-        with:
-          project: iPlay.Apple.xcodeproj
-          scheme: iPlay
-          sdk: iphonesimulator
-          build-number: ${{ github.run_number }}
-          zip-result-bundle: true
-          extra-arguments: -skipMacroValidation
-
       - name: 📦 Build Signed
         id: build
-        if: github.ref == 'refs/heads/prod'
         uses: saltpi/xcodebuild@main
         with:
-          project: iPlay.xcodeproj
-          scheme: iPlay
+          project: RealCamera.xcodeproj
+          scheme: RealCamera
           sdk: iphoneos
           action: archive
-          archive-path: .build/Archives/iPlay.xcarchive
+          archive-path: .build/Archives/RealCamera.xcarchive
           export-options-plist: .meta/config/ios/export.options.app-store.plist
           build-number: ${{ github.run_number }}
           disable-automatic-package-resolution: false
