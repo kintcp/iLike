@@ -23,7 +23,7 @@ jobs:
       - name: 🛠️ Checkout repository
         uses: actions/checkout@v7
         with:
-          repository: saltpi/RealCamera
+          repository: saltpi/iLike
           ref: 'main'
           token: ${{ secrets.REPO_TOKEN }}
           submodules: recursive
@@ -58,11 +58,11 @@ jobs:
         id: build
         uses: saltpi/xcodebuild@main
         with:
-          project: RealCamera.xcodeproj
-          scheme: RealCamera
+          project: iLike.xcodeproj
+          scheme: iLike
           sdk: iphoneos
           action: archive
-          archive-path: .build/Archives/RealCamera.xcarchive
+          archive-path: .build/Archives/iLike.xcarchive
           export-options-plist: .meta/config/ios/export.options.app-store.plist
           build-number: ${{ github.run_number }}
           disable-automatic-package-resolution: false
