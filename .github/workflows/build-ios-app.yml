@@ -23,7 +23,7 @@ jobs:
       - name: 🛠️ Checkout repository
         uses: actions/checkout@v7
         with:
-          repository: saltpi/iPlay.Apple
+          repository: saltpi/iCamera
           ref: 'develop'
           token: ${{ secrets.REPO_TOKEN }}
           submodules: recursive
@@ -100,7 +100,7 @@ jobs:
         uses: saltpi/upload-testflight-build@main
         env:
           CURRENT_PROJECT_VERSION: ${{ github.run_number }}
-          PRODUCT_BUNDLE_IDENTIFIER: "top.ourfor.app.iPlayClient"
+          PRODUCT_BUNDLE_IDENTIFIER: "cn.saltpi.app.iCamera"
         with:
           app-path: ${{ steps.build.outputs.ipa-path }}
           issuer-id: ${{ secrets.APPSTORE_ISSUER_ID }}
